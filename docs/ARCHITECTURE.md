@@ -27,6 +27,13 @@ apps/desktop           Electron shell; loads the web UI and exposes a tiny read-
 
 Forbidden directions are checked by `scripts/check_repo.py`.
 
+`packages/domain` exposes a pure `reduceGame(state, command, rules)` boundary.
+Its versioned RNG state is part of each JSON-serializable game snapshot. Physical
+movement and attack topology use board-slot IDs, while shuffled tiles retain
+separate location IDs. Canonical YAML loading and unresolved rule completion are
+adapter responsibilities outside the domain package; there is no implicit data
+fallback.
+
 ## Authority and hidden information
 
 The backend is the only owner of complete state, secrets, random draws and rule resolution. Clients submit commands and receive player-specific projections. A renderer never receives an unrevealed role merely to hide it with CSS.

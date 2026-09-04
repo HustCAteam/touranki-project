@@ -8,8 +8,8 @@
 | DATA-001 | done | 把初始混合主张提升为三层规范数据 | FOUND-001 | `data/` 三层均有 schema；每条历史事实可追源；未知值无 fallback；catalog 不再被实现直接读取 |
 | ARCH-001 | done | 固化前后端分离与 Electron 产品架构 | FOUND-001 | RFC 明确领域引擎、权威服务、客户端投影、共享协议和 Electron 壳边界；用最小原型验证同一 UI 可在浏览器与 Electron 中启动；未决项有显式结论或 blocker |
 | DATA-002 | blocked | 审核本地卡图导入与去重方案 | 用户确认素材来源与使用权；DATA-001 | 为每个包记录来源/许可/类别；用户决定保留、去重及是否使用 Git LFS |
-| ENG-001 | ready | 建立最小确定性引擎骨架 | DATA-001、ARCH-001 | 核心对象、种子骰子、状态机、序列化和基础单测通过；领域层不依赖 Electron 或具体网络协议 |
-| ENG-002 | blocked | 实现隐藏信息投影视图 | ENG-001 | owner/public/source-target/secret 视图测试证明无身份和私牌泄漏 |
+| ENG-001 | done | 建立最小确定性引擎骨架 | DATA-001、ARCH-001 | 核心对象、种子骰子、状态机、序列化和基础单测通过；领域层不依赖 Electron 或具体网络协议 |
+| ENG-002 | ready | 实现隐藏信息投影视图 | ENG-001 | owner/public/source-target/secret 视图测试证明无身份和私牌泄漏 |
 | GAME-001 | blocked | 实现最小可玩回合 | ENG-001、ENG-002 | 4 人局可完成移动、地点行动、攻击、伤害、死亡与胜利检查的无 UI 流程 |
 | APP-001 | blocked | 建立 Electron 桌面壳与可复用 Web 客户端 | ARCH-001、GAME-001 | 同一前端可在浏览器和 Electron renderer 中运行；Electron 只通过受限桥接访问桌面能力；三个桌面平台的构建策略有记录 |
 | NET-001 | blocked | 实现在线房间与断线恢复 | ARCH-001、GAME-001 | 服务端权威房间、重连、操作序号、版本协商和玩家可见状态投影均有集成测试 |

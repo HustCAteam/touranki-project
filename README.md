@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-仓库骨架、三层规范数据和 Electron 前后端分离薄原型已经建立。下一项可领取工作是 `ENG-001`：在纯 TypeScript domain 包中实现最小确定性游戏引擎。准确状态以 [`docs/status/current.yaml`](docs/status/current.yaml) 为准，任务验收条件见 [`docs/BACKLOG.md`](docs/BACKLOG.md)。
+仓库骨架、三层规范数据、Electron 前后端分离薄原型和最小确定性领域引擎已经建立。下一项可领取工作是 `ENG-002`：为权威状态实现不会泄漏身份和私有信息的观察者投影视图。准确状态以 [`docs/status/current.yaml`](docs/status/current.yaml) 为准，任务验收条件见 [`docs/BACKLOG.md`](docs/BACKLOG.md)。
 
 ## 产品方向
 
@@ -13,9 +13,9 @@
 - 后端维护权威游戏状态、随机数、隐藏信息和规则判定；
 - 前端只接收当前玩家有权看到的投影视图，不持有完整秘密状态；
 - Electron 负责桌面集成与分发，游戏 UI 保持浏览器可运行，便于复用为 Web 客户端；
-- 单机、局域网、在线服务器如何组合，以及具体前端框架和通信协议，留给 `ARCH-001` 通过原型和决策记录确定。
+- 单机、局域网和在线服务器如何组合，以及实时房间协议，仍由后续任务明确。
 
-这一产品方向已确认，但不代表具体技术栈已经选定。
+当前工程已选定 pnpm、strict TypeScript、React/Vite、Node 和 Electron；详见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。
 
 ## 三条严格分离的轨道
 

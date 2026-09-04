@@ -15,10 +15,10 @@ product_direction:
   decision: ADR-0006
 
 current_focus:
-  task_id: ENG-001
+  task_id: ENG-002
   status: ready
-  summary: "在纯 TypeScript domain 包中实现最小确定性游戏引擎骨架。"
-  next_action: "先定义可序列化 GameState、Command、Phase 和 seeded RNG，再实现纯状态转换测试。"
+  summary: "为权威 GameState 建立按观察者裁剪的隐藏信息投影视图。"
+  next_action: "先定义公开、本人、来源-目标和秘密字段的 DTO，再写身份与私有信息不泄漏测试。"
   owner: null
   handoff: null
 
@@ -29,6 +29,8 @@ completed:
     result: "已建立 3 份 schema、35 条历史事实、19 条高置信重建、7 条可玩测试数据和 10 个显式研究问题；运行时 catalog 引用被校验禁止。"
   - task_id: ARCH-001
     result: "已建立 pnpm/TypeScript monorepo、独立 Node authority、React/Vite 共用 UI 与沙箱化 Electron 壳；浏览器握手和 Electron 窗口均实际验证。"
+  - task_id: ENG-001
+    result: "已建立纯 reducer、Mulberry32 v1 可序列化随机流、槽位化移动/攻击、累计伤害、死亡骨架、状态校验与确定性测试。"
 
 verified:
   - check: yaml_parse
@@ -53,9 +55,13 @@ verified:
     scope: "Electron 44.2.0 on Linux Wayland; sandboxed renderer and shared UI window"
     result: pass_with_warning
     note: "Host logged a Wayland/Vulkan compatibility warning; window and renderer remained running."
+  - check: deterministic_domain_engine
+    command: "pnpm --filter @touranki/domain test"
+    result: pass
+    scope: "阶段转换、移动重掷与选点、攻击伤害、死亡、轮次跳过、非法命令、确定性、JSON 往返"
 
 known_limits:
-  - "游戏引擎和可玩端到端流程尚未实现。"
+  - "最小领域引擎已实现，但地点行动、装备处置、胜利条件、隐藏信息投影和可玩端到端流程尚未实现。"
   - "research/catalog 仍保留初始混合主张，只能作为非规范研究输入。"
   - "assets/inbox 中本地导入的来源、许可和 Git 存储策略尚未确认。"
   - "当前通过的是静态仓库契约，不是历史考据完成或游戏可玩证明。"
