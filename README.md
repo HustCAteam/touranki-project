@@ -4,6 +4,8 @@
 
 ## 仓库地图
 
+**开始试玩：** [Demo 启动与玩法](docs/DEMO.md)。技术栈基线和边界见 [ADR-0011](docs/decisions/0006-demo-stack.md)。
+
 | 仓库 | 职责 |
 |---|---|
 | [touranki-core](https://github.com/HustCAteam/touranki-core) | 确定性领域引擎、共享协议、规范数据、schema、规则规格与研究证据 |

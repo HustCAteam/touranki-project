@@ -2,6 +2,13 @@
 
 Status: accepted migration baseline.
 
+First playable implementation: [ADR-0011](decisions/0006-demo-stack.md), [run the Demo](DEMO.md).
+
+React 19 + TypeScript + Vite 8 renders the PWA board. Node.js 24 LTS is the CI/deployment baseline;
+the demo uses node:http and in-memory sessions. HTTP commands carry demoVersion, gameId and revision.
+Pure core owns rule resolution and bots; the browser receives an explicit observer projection.
+WebSocket, database and matchmaking selection is deferred until real multiplayer work.
+
 ```text
 touranki-core
   domain + protocol + canonical data + provenance

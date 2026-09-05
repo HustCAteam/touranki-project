@@ -1,14 +1,14 @@
 schema_version: 1
 updated_at: "2026-09-05"
-project_phase: engine_foundation
+project_phase: playable_demo
 overall_status: active
 product_direction: "PWA-first; optional native shell"
 current_focus:
-  task_id: ENG-002
-  status: ready
+  task_id: DEMO-001
+  status: done
   owner: null
-  summary: "在 core 实现不泄露身份与私牌的隐藏信息投影视图。"
-  next_action: "在 touranki-core 领取 ENG-002，并以 owner/public/source-target/secret 测试作为验收边界。"
+  summary: "首版技术栈与可玩四人机器人 Demo 完成，本地真实前后端和浏览器验收通过。"
+  next_action: "按 docs/DEMO.md 启动并收集试玩反馈，再在 core 推进通用 ENG-002。"
 verified:
   - check: source_baseline
     revision: cfc2ab0
@@ -20,7 +20,7 @@ verified:
     scope: "touranki-project, touranki-core, touranki-server, touranki-web"
     result: created_private_and_pushed
   - check: core_packages
-    scope: "@hustcateam/domain@0.1.0, @hustcateam/protocol@0.1.0"
+    scope: "@hustcateam/domain@0.2.0, @hustcateam/protocol@0.2.0"
     result: published
   - check: core_ci
     result: pass
@@ -31,7 +31,16 @@ verified:
     scope: "touranki-server and touranki-web"
     result: pass
     note: "已验证消费者 Actions 可通过 GITHUB_TOKEN 读取所需私有包。"
+  - check: demo_browser_e2e
+    scope: "production preview; desktop 1440px, mobile 390px, PWA offline reload"
+    result: pass
+    note: "3 项 Playwright 测试通过，见 docs/DEMO.md。"
+  - check: demo_simulation
+    scope: "100 seeded complete four-player matches"
+    result: pass
 known_limits:
   - "原 Nakanomk/touhou-hitman 保持不变，作为迁移前恢复来源。"
   - "PWA 外壳不等于离线多人游戏。"
   - "未审核素材没有迁移到运行时仓库。"
+  - "Demo 为原创简化规则；通用引擎重建与真人联机任务仍未完成。"
+  - "Demo 会话为进程内存，重启或闲置两小时后失效。"

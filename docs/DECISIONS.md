@@ -14,6 +14,7 @@
 | ADR-0008 | 2026-09-05 | accepted | 工程采用 pnpm + strict TypeScript monorepo；React/Vite UI 同时供浏览器与 Electron 使用；Node 服务端持有权威状态；Electron renderer 保持沙箱和最小只读桥接。 |
 | ADR-0009 | 2026-09-05 | accepted | 领域引擎采用纯 reducer 与版本化可序列化随机流；移动及攻击范围按版图槽位建模，未确认的点数映射必须由外部显式装配。 |
 | ADR-0010 | 2026-09-05 | accepted | 项目迁移到 HustCAteam 四仓架构并改为 PWA-first；Electron 只作为明确能力缺口出现时的可选壳。 |
+| ADR-0011 | 2026-09-05 | accepted | 首版采用 React/TypeScript/Vite PWA + Node 权威 HTTP 服务 + 纯 TS 引擎；完成原创四人机器人 Demo，细节见 decisions/0006-demo-stack.md。 |
 
 较长背景与后果见 [`decisions/0001-stateless-agent-handoff.md`](decisions/0001-stateless-agent-handoff.md)。
 产品架构方向见 [`decisions/0002-electron-product-direction.md`](decisions/0002-electron-product-direction.md)。
