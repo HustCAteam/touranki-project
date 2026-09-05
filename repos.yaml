@@ -14,16 +14,20 @@ repositories:
     packages:
       - {name: "@hustcateam/domain", version: "0.1.0"}
       - {name: "@hustcateam/protocol", version: "0.1.0"}
+    revision: c10470e
   server:
     url: "https://github.com/HustCAteam/touranki-server"
     default_branch: main
     responsibility: "authoritative service, rooms, persistence, reconnect"
+    revision: c09f71e
   web:
     url: "https://github.com/HustCAteam/touranki-web"
     default_branch: main
     responsibility: "browser UI and PWA"
+    revision: 53b4956
 integration:
-  status: migration_in_progress
+  status: awaiting_package_actions_access
   core_version: "0.1.0"
   protocol_version: "0.1.0"
   release_direction: "PWA-first; optional native shell only for demonstrated gaps"
+  blocker: "Grant touranki-server access to domain/protocol packages and touranki-web access to protocol package, then rerun CI."

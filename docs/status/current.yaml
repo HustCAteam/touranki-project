@@ -8,7 +8,7 @@ current_focus:
   status: in_progress
   owner: "current-agent"
   summary: "将历史重建、引擎、服务端和 PWA 迁移到 HustCAteam 独立私有仓库。"
-  next_action: "推送四个仓库，发布 core 0.1.0，并验证消费者 CI。"
+  next_action: "在 GitHub Package settings 授予 server/web Actions 读取权限，然后重跑两个消费者 CI。"
 verified:
   - check: source_baseline
     revision: cfc2ab0
@@ -16,7 +16,22 @@ verified:
   - check: migration_safety_tag
     tag: pre-multirepo-20260905
     result: pushed
+  - check: organization_repositories
+    scope: "touranki-project, touranki-core, touranki-server, touranki-web"
+    result: created_private_and_pushed
+  - check: core_packages
+    scope: "@hustcateam/domain@0.1.0, @hustcateam/protocol@0.1.0"
+    result: published
+  - check: core_ci
+    result: pass
+  - check: consumer_local_acceptance
+    scope: "server check; web typecheck, PWA tests, production build"
+    result: pass
+  - check: consumer_ci
+    result: blocked
+    note: "GitHub Actions token 尚未获得跨仓私有包读取权限，安装返回 403。"
 known_limits:
   - "迁移完成前，原 Nakanomk/touhou-hitman 保持不变且仍是恢复来源。"
   - "PWA 外壳不等于离线多人游戏。"
   - "未审核素材没有迁移到运行时仓库。"
+  - "server/web 远端 CI 需完成 GitHub Packages Actions access 后重跑。"
