@@ -19,15 +19,14 @@ repositories:
     url: "https://github.com/HustCAteam/touranki-server"
     default_branch: main
     responsibility: "authoritative service, rooms, persistence, reconnect"
-    revision: c09f71e
+    revision: 27bd9e3
   web:
     url: "https://github.com/HustCAteam/touranki-web"
     default_branch: main
     responsibility: "browser UI and PWA"
-    revision: 53b4956
+    revision: a5a6041
 integration:
-  status: awaiting_package_actions_access
+  status: ready
   core_version: "0.1.0"
   protocol_version: "0.1.0"
   release_direction: "PWA-first; optional native shell only for demonstrated gaps"
-  blocker: "Grant touranki-server access to domain/protocol packages and touranki-web access to protocol package, then rerun CI."

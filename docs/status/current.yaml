@@ -1,14 +1,14 @@
 schema_version: 1
 updated_at: "2026-09-05"
-project_phase: multirepo_migration
+project_phase: engine_foundation
 overall_status: active
 product_direction: "PWA-first; optional native shell"
 current_focus:
-  task_id: MIG-001
-  status: in_progress
-  owner: "current-agent"
-  summary: "将历史重建、引擎、服务端和 PWA 迁移到 HustCAteam 独立私有仓库。"
-  next_action: "在 GitHub Package settings 授予 server/web Actions 读取权限，然后重跑两个消费者 CI。"
+  task_id: ENG-002
+  status: ready
+  owner: null
+  summary: "在 core 实现不泄露身份与私牌的隐藏信息投影视图。"
+  next_action: "在 touranki-core 领取 ENG-002，并以 owner/public/source-target/secret 测试作为验收边界。"
 verified:
   - check: source_baseline
     revision: cfc2ab0
@@ -28,10 +28,10 @@ verified:
     scope: "server check; web typecheck, PWA tests, production build"
     result: pass
   - check: consumer_ci
-    result: blocked
-    note: "GitHub Actions token 尚未获得跨仓私有包读取权限，安装返回 403。"
+    scope: "touranki-server and touranki-web"
+    result: pass
+    note: "已验证消费者 Actions 可通过 GITHUB_TOKEN 读取所需私有包。"
 known_limits:
-  - "迁移完成前，原 Nakanomk/touhou-hitman 保持不变且仍是恢复来源。"
+  - "原 Nakanomk/touhou-hitman 保持不变，作为迁移前恢复来源。"
   - "PWA 外壳不等于离线多人游戏。"
   - "未审核素材没有迁移到运行时仓库。"
-  - "server/web 远端 CI 需完成 GitHub Packages Actions access 后重跑。"

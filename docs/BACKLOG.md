@@ -2,7 +2,7 @@
 
 | ID | 状态 | 所属仓库 | 任务 | 完成定义 |
 |---|---|---|---|---|
-| MIG-001 | in_progress | project/all | 迁移至 HustCAteam Multirepo | 四仓已创建；历史保留；独立 CI 通过；共享包可被消费者读取 |
+| MIG-001 | done | project/all | 迁移至 HustCAteam Multirepo | 四仓已创建；历史保留；独立 CI 通过；共享包可被消费者读取 |
 | ENG-002 | ready | core | 实现隐藏信息投影视图 | owner/public/source-target/secret 测试证明无身份和私牌泄漏 |
 | GAME-001 | blocked | core | 实现最小可玩回合 | 依赖 ENG-002；4 人无 UI 回合测试通过 |
 | NET-001 | blocked | server | 实现在线房间与断线恢复 | 依赖 GAME-001；房间、序号、重连和投影集成测试通过 |
