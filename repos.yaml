@@ -1,0 +1,29 @@
+schema_version: 1
+updated_at: "2026-09-05"
+organization: HustCAteam
+visibility: private
+repositories:
+  project:
+    url: "https://github.com/HustCAteam/touranki-project"
+    default_branch: main
+    responsibility: "cross-repository roadmap, decisions, handoff, integration manifest"
+  core:
+    url: "https://github.com/HustCAteam/touranki-core"
+    default_branch: main
+    responsibility: "domain, protocol, canonical data, specifications, provenance"
+    packages:
+      - {name: "@hustcateam/domain", version: "0.1.0"}
+      - {name: "@hustcateam/protocol", version: "0.1.0"}
+  server:
+    url: "https://github.com/HustCAteam/touranki-server"
+    default_branch: main
+    responsibility: "authoritative service, rooms, persistence, reconnect"
+  web:
+    url: "https://github.com/HustCAteam/touranki-web"
+    default_branch: main
+    responsibility: "browser UI and PWA"
+integration:
+  status: migration_in_progress
+  core_version: "0.1.0"
+  protocol_version: "0.1.0"
+  release_direction: "PWA-first; optional native shell only for demonstrated gaps"

@@ -13,9 +13,11 @@
 | ADR-0007 | 2026-09-05 | accepted | 三层规范数据采用原子 `subject + field = value` 条目；每条只有一个 provenance。unknown 留在 research open questions，运行时不得静默跨层 fallback。 |
 | ADR-0008 | 2026-09-05 | accepted | 工程采用 pnpm + strict TypeScript monorepo；React/Vite UI 同时供浏览器与 Electron 使用；Node 服务端持有权威状态；Electron renderer 保持沙箱和最小只读桥接。 |
 | ADR-0009 | 2026-09-05 | accepted | 领域引擎采用纯 reducer 与版本化可序列化随机流；移动及攻击范围按版图槽位建模，未确认的点数映射必须由外部显式装配。 |
+| ADR-0010 | 2026-09-05 | accepted | 项目迁移到 HustCAteam 四仓架构并改为 PWA-first；Electron 只作为明确能力缺口出现时的可选壳。 |
 
 较长背景与后果见 [`decisions/0001-stateless-agent-handoff.md`](decisions/0001-stateless-agent-handoff.md)。
 产品架构方向见 [`decisions/0002-electron-product-direction.md`](decisions/0002-electron-product-direction.md)。
 数据分层决策见 [`decisions/0003-atomic-data-layers.md`](decisions/0003-atomic-data-layers.md)。
 工程边界和技术栈见 [`ARCHITECTURE.md`](ARCHITECTURE.md)。
 确定性引擎决策见 [`decisions/0004-deterministic-domain-engine.md`](decisions/0004-deterministic-domain-engine.md)。
+PWA 与 Multirepo 决策见 [`decisions/0005-pwa-multirepo.md`](decisions/0005-pwa-multirepo.md)。

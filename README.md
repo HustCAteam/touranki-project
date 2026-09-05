@@ -1,85 +1,23 @@
-# 幻想郷闘乱記 / Gensokyo Touranki Reconstruction
+# 幻想乡闘乱记 / Touranki Project
 
-这是一个面向校内、非商业游玩的 clean-room 历史桌游重建项目。仓库同时追求两件事：尽可能诚实地恢复 2012 年《幻想郷闘乱記》的可证信息，以及在缺失信息不被伪装成史实的前提下做出可玩的项目版本。
+这是幻想乡闘乱记 clean-room 历史重建和可玩项目的跨仓控制面。实现代码、规则资料与客户端已经拆入 HustCAteam 组织下的独立私有仓库；本仓只保留总任务、决策、交接规范、集成版本与未审核素材清单。
 
-## 当前状态
+## 仓库地图
 
-仓库骨架、三层规范数据、Electron 前后端分离薄原型和最小确定性领域引擎已经建立。下一项可领取工作是 `ENG-002`：为权威状态实现不会泄漏身份和私有信息的观察者投影视图。准确状态以 [`docs/status/current.yaml`](docs/status/current.yaml) 为准，任务验收条件见 [`docs/BACKLOG.md`](docs/BACKLOG.md)。
+| 仓库 | 职责 |
+|---|---|
+| [touranki-core](https://github.com/HustCAteam/touranki-core) | 确定性领域引擎、共享协议、规范数据、schema、规则规格与研究证据 |
+| [touranki-server](https://github.com/HustCAteam/touranki-server) | 权威房间服务、重连、存档与部署 |
+| [touranki-web](https://github.com/HustCAteam/touranki-web) | React/Vite UI 与 PWA 首要发行形态 |
 
-## 产品方向
+Electron 原型仍保留在迁移前标签 `pre-multirepo-20260905` 的历史中，但不再是当前发布主线。若 PWA 无法满足明确的系统能力需求，再建立可选桌面壳仓库。
 
-目标成品采用前后端分离架构，并以类似线上桌游客户端的 Electron 桌面应用作为第一发行形态：
+## 新 Agent 的恢复路径
 
-- 后端维护权威游戏状态、随机数、隐藏信息和规则判定；
-- 前端只接收当前玩家有权看到的投影视图，不持有完整秘密状态；
-- Electron 负责桌面集成与分发，游戏 UI 保持浏览器可运行，便于复用为 Web 客户端；
-- 单机、局域网和在线服务器如何组合，以及实时房间协议，仍由后续任务明确。
+1. 阅读 `docs/status/current.yaml`、`docs/BACKLOG.md` 和 `docs/DECISIONS.md`；
+2. 读取 `repos.yaml`，找到任务所属仓库和当前集成版本；
+3. 在目标仓库再次读取其 `README.md`、`AGENTS.md` 与状态文件；
+4. 运行 `python3 scripts/check_project.py`；
+5. 只在一个仓库领取一个稳定任务 ID。
 
-当前工程已选定 pnpm、strict TypeScript、React/Vite、Node 和 Electron；详见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。
-
-## 三条严格分离的轨道
-
-| 轨道 | 目录 | 可以放什么 | 不可以做什么 |
-|---|---|---|---|
-| 历史事实 | `data/historical/` | 有来源支持的 2012 年原作事实 | 用推断补空缺 |
-| 高置信重建 | `data/reconstruction/` | 明确标注依据的系统重建 | 宣称为原版规则 |
-| 可玩项目重建 | `data/playable/` | 为完整可玩性原创的规则与内容 | 作为历史证据或静默 fallback |
-
-初始网页聊天产出的混合 YAML 已保存在 `research/catalog/`，仅作为待整理的“主张目录”，不能直接当作运行时权威数据。旧版长说明保存在 `docs/legacy/`，不再是工作入口。
-
-## 新 Agent 的最短恢复路径
-
-```text
-README.md
-  -> docs/status/current.yaml
-  -> docs/BACKLOG.md
-  -> docs/DECISIONS.md
-  -> 任务直接依赖文件
-  -> python3 scripts/check_repo.py
-```
-
-完整接力规则见 [`AGENTS.md`](AGENTS.md)，日常流程见 [`docs/WORKFLOW.md`](docs/WORKFLOW.md)。这几份文件共同取代对聊天上下文的依赖。
-
-## 目录
-
-```text
-assets/                 素材政策与未审核导入区
-data/
-  historical/           历史事实
-  reconstruction/       高置信重建
-  playable/             可玩项目重建
-docs/
-  status/               当前唯一接力状态
-  handoffs/             未完成工作的详细交接模板
-  decisions/            较长决策记录
-  legacy/               初始文档快照，非权威入口
-research/catalog/       初始证据与混合主张目录
-schemas/                三层规范数据的 JSON Schema
-spec/                    纯工程规格；规范化后的行为规格待建立
-scripts/                 仓库契约校验
-tests/                   仓库契约测试；以后也放游戏测试
-```
-
-## 本地验收
-
-```bash
-pnpm install
-pnpm setup:desktop
-pnpm check
-```
-
-开发启动：
-
-```bash
-pnpm dev:web       # 浏览器 + 独立权威后端
-pnpm dev:desktop   # Electron + 同一 Web UI + 独立权威后端
-```
-
-仅验证仓库的数据与文档契约时仍可运行：
-
-```bash
-python3 scripts/check_repo.py
-python3 -m unittest discover -s tests -v
-```
-
-校验通过只说明仓库契约、YAML 和文档链接有效，不代表历史考据已完成，也不代表游戏已经可玩。
+未审核图片仍不属于任何运行时仓库。来源、许可、去重和存储方案确认前，不得提交这些二进制素材。

@@ -1,82 +1,22 @@
 schema_version: 1
 updated_at: "2026-09-05"
-project_phase: engine_foundation
+project_phase: multirepo_migration
 overall_status: active
-
-product_direction:
-  status: accepted
-  client: "Electron desktop application with a browser-compatible UI"
-  architecture: "frontend/backend separated"
-  authority: "backend owns full game state, hidden information, randomness, and rule resolution"
-  pending_decisions:
-    - "游戏命令与实时房间协议的具体 envelope 和传输细节"
-    - "本地后端、局域网和在线托管的组合方式"
-    - "账号、匹配、自动更新和发布基础设施"
-  decision: ADR-0006
-
+product_direction: "PWA-first; optional native shell"
 current_focus:
-  task_id: ENG-002
-  status: ready
-  summary: "为权威 GameState 建立按观察者裁剪的隐藏信息投影视图。"
-  next_action: "先定义公开、本人、来源-目标和秘密字段的 DTO，再写身份与私有信息不泄漏测试。"
-  owner: null
-  handoff: null
-
-completed:
-  - task_id: FOUND-001
-    result: "已建立入口、状态、任务板、决策日志、素材隔离和仓库契约校验。"
-  - task_id: DATA-001
-    result: "已建立 3 份 schema、35 条历史事实、19 条高置信重建、7 条可玩测试数据和 10 个显式研究问题；运行时 catalog 引用被校验禁止。"
-  - task_id: ARCH-001
-    result: "已建立 pnpm/TypeScript monorepo、独立 Node authority、React/Vite 共用 UI 与沙箱化 Electron 壳；浏览器握手和 Electron 窗口均实际验证。"
-  - task_id: ENG-001
-    result: "已建立纯 reducer、Mulberry32 v1 可序列化随机流、槽位化移动/攻击、累计伤害、死亡骨架、状态校验与确定性测试。"
-
+  task_id: MIG-001
+  status: in_progress
+  owner: "current-agent"
+  summary: "将历史重建、引擎、服务端和 PWA 迁移到 HustCAteam 独立私有仓库。"
+  next_action: "推送四个仓库，发布 core 0.1.0，并验证消费者 CI。"
 verified:
-  - check: yaml_parse
-    scope: "research/catalog, spec, docs/status"
+  - check: source_baseline
+    revision: cfc2ab0
     result: pass
-  - check: repository_contract
-    command: "python3 scripts/check_repo.py"
-    result: pass
-  - check: contract_tests
-    command: "python3 -m unittest discover -s tests -v"
-    result: pass
-  - check: canonical_data
-    scope: "4 historical datasets, 3 reconstruction datasets, 1 playable dataset"
-    result: pass
-  - check: workspace_acceptance
-    command: "pnpm check"
-    result: pass
-  - check: browser_handshake
-    scope: "Vite UI -> GET /api/system -> authority protocol v1"
-    result: pass
-  - check: electron_launch
-    scope: "Electron 44.2.0 on Linux Wayland; sandboxed renderer and shared UI window"
-    result: pass_with_warning
-    note: "Host logged a Wayland/Vulkan compatibility warning; window and renderer remained running."
-  - check: deterministic_domain_engine
-    command: "pnpm --filter @touranki/domain test"
-    result: pass
-    scope: "阶段转换、移动重掷与选点、攻击伤害、死亡、轮次跳过、非法命令、确定性、JSON 往返"
-
+  - check: migration_safety_tag
+    tag: pre-multirepo-20260905
+    result: pushed
 known_limits:
-  - "最小领域引擎已实现，但地点行动、装备处置、胜利条件、隐藏信息投影和可玩端到端流程尚未实现。"
-  - "research/catalog 仍保留初始混合主张，只能作为非规范研究输入。"
-  - "assets/inbox 中本地导入的来源、许可和 Git 存储策略尚未确认。"
-  - "当前通过的是静态仓库契约，不是历史考据完成或游戏可玩证明。"
-  - "当前 UI 只是架构状态页，不是游戏界面。"
-  - "Electron 安装包、签名、公网服务和实时房间协议尚未实现。"
-
-blockers: []
-
-resume:
-  read_order:
-    - README.md
-    - AGENTS.md
-    - docs/status/current.yaml
-    - docs/BACKLOG.md
-    - docs/DECISIONS.md
-  preflight:
-    - "python3 scripts/check_repo.py"
-    - "git status --short --branch"
+  - "迁移完成前，原 Nakanomk/touhou-hitman 保持不变且仍是恢复来源。"
+  - "PWA 外壳不等于离线多人游戏。"
+  - "未审核素材没有迁移到运行时仓库。"
